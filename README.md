@@ -4,8 +4,8 @@
 
 ## Status do Projeto
 
-- [x] **Fase 1:** Planejamento, problema de negócio, KPIs e estrutura do projeto *(em finalização)*
-- [ ] **Fase 2:** Construção da base de dados fictícia realista (CSV)
+- [x] **Fase 1:** Planejamento, problema de negócio, KPIs e estrutura do projeto
+- [x] **Fase 2:** Construção da base de dados fictícia realista (CSV)
 - [ ] **Fase 3:** Limpeza e transformação de dados com Python e Pandas
 - [ ] **Fase 4:** Modelagem e consultas analíticas com SQL (SQLite)
 - [ ] **Fase 5:** Análise Exploratória de Dados (EDA) e levantamento de insights
@@ -32,7 +32,7 @@ Este projeto transforma registros brutos de chamados de TI em informações estr
 
 ---
 
-## 3. Principais Indicadores (KPIs)
+## 3. Principais Indicadores (KPIs) e Regras de SLA
 
 - **Total de Chamados** no período
 - **Backlog** (Total de chamados atualmente abertos)
@@ -40,9 +40,44 @@ Este projeto transforma registros brutos de chamados de TI em informações estr
 - **MTTR (*Mean Time to Resolution*):** Tempo Médio de Resolução (em horas)
 - **Taxa de Cumprimento de SLA (%)** e **Quantidade de SLAs Estourados**
 
+### Metas de SLA adotadas
+
+| Prioridade | Meta de Resolução (SLA) |
+|---|---|
+| Crítica | 2 horas |
+| Alta | 4 horas |
+| Média | 6 horas |
+| Baixa | 8 horas |
+
 ---
 
-## 4. Tecnologias Utilizadas
+## 4. Base de Dados (`data/raw/chamados_ti_brutos.csv`)
+
+Base fictícia realista de **1.520 registros** (1.500 chamados únicos de Jan/2025 a Dez/2025 + 20 duplicatas controladas), gerada com semente fixa (`random.seed(42)`) pelo script [`scripts/gerar_base_chamados.py`](scripts/gerar_base_chamados.py) para garantir reprodutibilidade.
+
+| Coluna | Descrição |
+|---|---|
+| `id_chamado` | Identificador do incidente (ex.: `INC100001`) |
+| `data_abertura` | Data e hora de abertura do chamado |
+| `data_fechamento` | Data e hora de encerramento (vazio para chamados em aberto) |
+| `status` | Situação do chamado (`Fechado`, `Em Andamento`, `Aberto`) |
+| `prioridade` | Urgência do incidente (`Crítica`, `Alta`, `Média`, `Baixa`) |
+| `categoria` | Área principal do incidente (ex.: `Active Directory / Acessos`, `Rede / VPN`) |
+| `subcategoria` | Detalhamento técnico do problema |
+| `canal_abertura` | Canal utilizado (`Portal ServiceNow`, `Telefone`, `Chat`, `E-mail`) |
+| `equipe_responsavel` | Fila/grupo responsável pelo atendimento |
+| `analista_responsavel` | Técnico atribuído ao chamado |
+| `departamento_solicitante` | Área solicitante da empresa |
+| `satisfacao_usuario` | Nota CSAT de 1 a 5 (quando respondida pelo usuário) |
+
+> **Como gerar novamente a base bruta:**
+> ```bash
+> python scripts/gerar_base_chamados.py
+> ```
+
+---
+
+## 5. Tecnologias Utilizadas
 
 - **Python & Pandas:** geração da base, limpeza e tratamento de dados
 - **SQL & SQLite:** armazenamento estruturado e consultas analíticas
@@ -52,20 +87,22 @@ Este projeto transforma registros brutos de chamados de TI em informações estr
 
 ---
 
-## 5. Estrutura do Projeto
+## 6. Estrutura do Projeto
 
 ```text
 dashboard-chamados-ti/
 ├── data/
-│   ├── raw/            # Dados brutos originais (sem alteração manual)
-│   └── processed/      # Dados limpos e prontos para análise e Power BI
-├── scripts/            # Scripts Python de geração e tratamento de dados
-├── notebooks/          # Notebooks de Análise Exploratória (EDA)
-├── sql/                # Consultas SQL e banco SQLite
-├── powerbi/            # Arquivo do dashboard (.pbix)
-├── assets/             # Imagens do dashboard para documentação
-├── .gitignore          # Arquivos temporários ignorados pelo Git
-└── README.md           # Documentação principal do projeto
+│   ├── raw/
+│   │   └── chamados_ti_brutos.csv   # Base bruta original (1.520 registros)
+│   └── processed/                   # Dados limpos e prontos para análise e Power BI
+├── scripts/
+│   └── gerar_base_chamados.py       # Script gerador da base fictícia realista
+├── notebooks/                       # Notebooks de Análise Exploratória (EDA)
+├── sql/                             # Consultas SQL e banco SQLite
+├── powerbi/                         # Arquivo do dashboard (.pbix)
+├── assets/                          # Imagens do dashboard para documentação
+├── .gitignore                       # Arquivos temporários ignorados pelo Git
+└── README.md                        # Documentação principal do projeto
 ```
 
 ---
