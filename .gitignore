@@ -1,0 +1,25 @@
+# ==========================================
+# Arquivos ignorados pelo Git (.gitignore)
+# ==========================================
+
+# Ambientes virtuais Python (cada pessoa cria o seu localmente)
+.venv/
+venv/
+env/
+
+# Arquivos compilados e cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Checkpoints temporários do Jupyter Notebook
+.ipynb_checkpoints/
+
+# Arquivos temporários e logs
+*.tmp
+*.log
+
+# Arquivos ocultos gerados automaticamente pelo Windows / macOS
+Thumbs.db
+desktop.ini
+.DS_Store
